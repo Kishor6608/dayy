@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Rose Day Surprise</title>
+
+<style>
+/* Body */
+body {
+  margin: 0;
+  height: 100vh;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  background: linear-gradient(to bottom, #ffdde1, #ee9ca7);
+  font-family: Arial, sans-serif;
+  text-align: center;
+  color: white;
+}
+
+/* Message */
+#message {
+  font-size: 2em;
+  margin-bottom: 20px;
+  text-shadow: 1px 1px 4px rgba(0,0,0,0.3);
+  padding: 0 15px;
+}
+
+/* Buttons */
+.btn {
+  padding: 10px 20px;
+  margin: 10px;
+  font-size: 1.2em;
+  border: none;
+  border-radius: 10px;
+  cursor: pointer;
+  background-color: #ff6b81;
+  color: white;
+  transition: transform 0.2s;
+}
+
+.btn:hover {
+  transform: scale(1.1);
+}
+
+/* Next button */
+#nextBtn {
+  display: none;
+}
+</style>
+</head>
+
+<body>
+
+<div id="message">
+  Hey Darling, will you be the one in my life 🫴🏻?
+</div>
+
+<div id="buttons">
+  <button class="btn" onclick="firstYes()">Yes 😍</button>
+  <button class="btn" onclick="firstNo()">No</button>
+</div>
+
+<button id="nextBtn" class="btn" onclick="showFinal()">Next</button>
+
+<script>
+function firstYes() {
+  document.getElementById('message').textContent =
+    'Will you be the Rose in my heart 🤌🏻?';
+  document.getElementById('buttons').innerHTML = `
+    <button class="btn" onclick="secondYes()">Yes</button>
+    <button class="btn" onclick="secondNo()">No</button>
+  `;
+}
+
+function firstNo() {
+  document.getElementById('message').textContent =
+    'I will respect your feelings ❤️';
+  document.getElementById('buttons').style.display = 'none';
+}
+
+function secondYes() {
+  document.getElementById('message').textContent =
+    'A rose for you, my love, because you make my life blossom every single day 🌹';
+  document.getElementById('buttons').style.display = 'none';
+
+  document.getElementById('nextBtn').style.display = 'inline-block';
+}
+
+function secondNo() {
+  document.getElementById('message').textContent =
+    'I understand 😔 Still, Happy Rose Day!';
+  document.getElementById('buttons').style.display = 'none';
+}
+
+function showFinal() {
+  document.getElementById('message').textContent =
+    'I hope our Rose Day will not end.... I also wish to celebrate every Rose Day with you 😘. ' +
+    'I promise to cherish you today, tomorrow, and forever, making every day as special as Rose Day. ' +
+    'I also promise to be the reason behind your smiles, the comfort in your tears, and the love in your heart, always. ' +
+    'HAPPY ROSE DAY MY LOVE ❤️';
+
+  document.getElementById('nextBtn').style.display = 'none';
+
+  const nameDisplay = document.createElement('div');
+  nameDisplay.style.fontSize = '2em';
+  nameDisplay.style.marginTop = '20px';
+  nameDisplay.textContent = 'KISHOR ❤️ AMAYA';
+  document.body.appendChild(nameDisplay);
+}
+</script>
+
+</body>
+</html>
